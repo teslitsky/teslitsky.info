@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=./cv.schema.json
+#
+# CV source of truth. Edit this file, then run `npm run cv` → public/cv.pdf
+# Field reference: cv.schema.json (editors with the YAML extension autocomplete).
+#
+# Dates are quoted "YYYY-MM" (or "YYYY") strings; omit `end` for a current role.
+# `summary` takes one string or a list of paragraphs.
+# Optional per entry: `highlights` (bullet list), `technologies` (list),
+# `hidden: true` keeps an entry in history without printing it.
+
+name: Dmytro Teslitsky
+
+contacts:
+  email: dmytro@teslitsky.info
+  telegram: teslitsky # without @
+  location: Kyiv, Ukraine
+  website: https://teslitsky.info
+
+profile: >-
+  Results-driven software engineering professional with over 15 years of
+  experience, a positive attitude, strong problem-solving abilities, and
+  excellent communication and organizational skills. Seeking a role focused on
+  building tools and services that make a meaningful impact on everyday life.
+
+experience:
+  - company: Genesis
+    role: Tech Lead
+    start: '2019-01'
+    summary: >-
+      Delivered a scalable microservices backend for a football mobile app in
+      just 3 months, enabling independent deployment and horizontal scaling of
+      critical services. Took over as tech lead, managing the entire engineering
+      team, including mobile developers. Launched a revenue and LTV analytics
+      system powered by Tableau, integrating payment data and AppsFlyer
+      insights — significantly improving business visibility into monetization
+      and user value.
+
+  - company: S2B Group
+    role: Software Engineer
+    start: '2017-08'
+    end: '2018-09'
+    summary:
+      - >-
+        I led the development of a modular platform for building specialized
+        logistics services, including a high-performance vehicle asset tracking
+        system. I designed and implemented a microservices-based Node.js
+        backend, set up production-ready CI/CD pipelines, and established an
+        infrastructure-as-code (IaC) platform. I also configured database
+        replication and backup mechanisms to ensure data integrity and system
+        resilience.
+      - >-
+        My most significant achievement was building a highly motivated,
+        goal-oriented engineering team from scratch. Despite limited resources,
+        we successfully delivered an MVP and continuously improved it through
+        rapid, iterative development in response to changing stakeholder
+        requirements.
+
+  - company: Self-Employed
+    role: Software Engineer
+    start: '2015-09'
+    end: '2017-08'
+    summary: >-
+      Researched, designed, and implemented scalable JavaScript-based
+      applications with a strong focus on performance and maintainability.
+      Adopted and iterated on microservices architecture to support evolving
+      product requirements and enable modular development. Worked closely with
+      customers to troubleshoot and resolve issues efficiently, ensuring high
+      service availability and satisfaction.
+    technologies:
+      - Docker Swarm
+      - Koa
+      - Express
+      - PostgreSQL
+      - Redis
+      - MongoDB
+      - RabbitMQ
+      - WebSockets
+      - Vue.js
+
+education:
+  - institution: Donbas State Mechanical Engineering Academy
+    degree: Master of Engineering
+    field: Automatic control of manufacturing processes
+    start: '2006'
+    end: '2011'
+    location: Kramatorsk, Ukraine
+
+languages:
+  - name: Ukrainian
+    note: Native
+  - name: English
+    note: B1
+
+skills:
+  - name: Problem Solving
+  - name: Systems Thinking
+  - name: System Design
+  - name: Node.js
+    details: TypeScript, JavaScript
+  - name: NestJS
+  - name: PostgreSQL
+  - name: DevOps
+    details: Docker, K8s, AWS, Terraform, Helm, Argo CD, CI/CD
+  - name: Observability
+    details: Monitoring, logs, tracing, debug
+  - name: Software Architecture
+    details: Monolith, microservices, monorepo

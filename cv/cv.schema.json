@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CV data rendered by cv/cv.typ",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "contacts",
+    "profile",
+    "experience",
+    "education",
+    "languages",
+    "skills"
+  ],
+  "definitions": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}(-(0[1-9]|1[0-2]))?$",
+      "description": "\"YYYY-MM\" or \"YYYY\" (quoted)."
+    },
+    "text": {
+      "description": "One paragraph, or a list of paragraphs.",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
+    },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "hidden": {
+      "type": "boolean",
+      "description": "Keep the entry in history without printing it."
+    }
+  },
+  "properties": {
+    "name": { "type": "string" },
+    "contacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "telegram", "location", "website"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "telegram": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_]{5,32}$",
+          "description": "Username without the leading @."
+        },
+        "location": { "type": "string" },
+        "website": { "type": "string", "format": "uri" }
+      }
+    },
+    "profile": { "$ref": "#/definitions/text" },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["company", "role", "start", "summary"],
+        "properties": {
+          "company": { "type": "string" },
+          "role": { "type": "string" },
+          "start": { "$ref": "#/definitions/date" },
+          "end": {
+            "$ref": "#/definitions/date",
+            "description": "Omit for a current role (renders as \"Present\")."
+          },
+          "summary": { "$ref": "#/definitions/text" },
+          "highlights": { "$ref": "#/definitions/strings" },
+          "technologies": { "$ref": "#/definitions/strings" },
+          "hidden": { "$ref": "#/definitions/hidden" }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["institution", "degree", "start"],
+        "properties": {
+          "institution": { "type": "string" },
+          "degree": { "type": "string" },
+          "field": { "type": "string" },
+          "start": { "$ref": "#/definitions/date" },
+          "end": { "$ref": "#/definitions/date" },
+          "location": { "type": "string" },
+          "hidden": { "$ref": "#/definitions/hidden" }
+        }
+      }
+    },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "note": { "type": "string", "description": "e.g. B1, Native." }
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "details": { "type": "string" }
+        }
+      }
+    }
+  }
+}

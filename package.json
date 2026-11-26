@@ -9,12 +9,15 @@
     "preview": "astro preview",
     "astro": "astro",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "cv": "node cv/build.mjs",
+    "cv:watch": "node --watch-path=cv cv/build.mjs"
   },
   "dependencies": {
     "astro": "6.4.4"
   },
   "devDependencies": {
+    "@myriaddreamin/typst-ts-node-compiler": "0.7.0",
     "prettier": "3.8.3",
     "prettier-plugin-astro": "0.14.1"
   }

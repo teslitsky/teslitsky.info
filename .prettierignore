@@ -5,3 +5,4 @@ package-lock.json
 .omc/
 .idea/
 *.pdf
+cv/fonts/

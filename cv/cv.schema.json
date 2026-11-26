@@ -29,10 +29,32 @@
     "hidden": {
       "type": "boolean",
       "description": "Keep the entry in history without printing it."
+    },
+    "end": {
+      "$ref": "#/definitions/date",
+      "description": "Omit for a current role (renders as \"Present\")."
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["role", "start", "summary"],
+      "properties": {
+        "role": { "type": "string" },
+        "start": { "$ref": "#/definitions/date" },
+        "end": { "$ref": "#/definitions/end" },
+        "summary": { "$ref": "#/definitions/text" },
+        "highlights": { "$ref": "#/definitions/strings" },
+        "technologies": { "$ref": "#/definitions/strings" },
+        "hidden": { "$ref": "#/definitions/hidden" }
+      }
     }
   },
   "properties": {
     "name": { "type": "string" },
+    "title": {
+      "type": "string",
+      "description": "Headline shown under the name."
+    },
     "contacts": {
       "type": "object",
       "additionalProperties": false,
@@ -52,22 +74,39 @@
     "experience": {
       "type": "array",
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["company", "role", "start", "summary"],
-        "properties": {
-          "company": { "type": "string" },
-          "role": { "type": "string" },
-          "start": { "$ref": "#/definitions/date" },
-          "end": {
-            "$ref": "#/definitions/date",
-            "description": "Omit for a current role (renders as \"Present\")."
+        "oneOf": [
+          {
+            "description": "One role at a company.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["company", "role", "start", "summary"],
+            "properties": {
+              "company": { "type": "string" },
+              "role": { "type": "string" },
+              "start": { "$ref": "#/definitions/date" },
+              "end": { "$ref": "#/definitions/end" },
+              "summary": { "$ref": "#/definitions/text" },
+              "highlights": { "$ref": "#/definitions/strings" },
+              "technologies": { "$ref": "#/definitions/strings" },
+              "hidden": { "$ref": "#/definitions/hidden" }
+            }
           },
-          "summary": { "$ref": "#/definitions/text" },
-          "highlights": { "$ref": "#/definitions/strings" },
-          "technologies": { "$ref": "#/definitions/strings" },
-          "hidden": { "$ref": "#/definitions/hidden" }
-        }
+          {
+            "description": "Several roles at one company, newest first.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["company", "roles"],
+            "properties": {
+              "company": { "type": "string" },
+              "roles": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "$ref": "#/definitions/role" }
+              },
+              "hidden": { "$ref": "#/definitions/hidden" }
+            }
+          }
+        ]
       }
     },
     "education": {

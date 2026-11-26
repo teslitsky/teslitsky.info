@@ -7,8 +7,11 @@
 # `summary` takes one string or a list of paragraphs.
 # Optional per entry: `highlights` (bullet list), `technologies` (list),
 # `hidden: true` keeps an entry in history without printing it.
+# Several roles at one company: `company` + `roles:` list, each role with
+# `role`, `start`, `end`, `summary` and the optional fields above.
 
 name: Dmytro Teslitsky
+title: Tech Lead / Head of Engineering · Node.js · TypeScript · AI Platforms
 
 contacts:
   email: dmytro@teslitsky.info
@@ -17,55 +20,91 @@ contacts:
   website: https://teslitsky.info
 
 profile: >-
-  Results-driven software engineering professional with over 15 years of
-  experience, a positive attitude, strong problem-solving abilities, and
-  excellent communication and organizational skills. Seeking a role focused on
-  building tools and services that make a meaningful impact on everyday life.
+  Engineering Lead with 15+ years in software development. Superpower:
+  speedrunning products from idea to MVP. Builds and leads cross-functional
+  teams, turning business vision into technical solutions. Hands-on with
+  Node.js/TypeScript, high-load systems, and AI products (agents, MCP, LLM
+  evaluation). Looking to build tools with real everyday impact, working
+  closely with product and growth teams to broaden business expertise.
 
 experience:
   - company: Genesis
-    role: Tech Lead
-    start: '2019-01'
-    summary: >-
-      Delivered a scalable microservices backend for a football mobile app in
-      just 3 months, enabling independent deployment and horizontal scaling of
-      critical services. Took over as tech lead, managing the entire engineering
-      team, including mobile developers. Launched a revenue and LTV analytics
-      system powered by Tableau, integrating payment data and AppsFlyer
-      insights — significantly improving business visibility into monetization
-      and user value.
+    roles:
+      - role: Tech Lead, R&D
+        start: '2022-02'
+        summary: >-
+          Built new R&D products in esports, cybersecurity, AgeTech education,
+          and AI-powered family memoirs.
+        highlights:
+          - Created a lifelong AI companion for users' memoirs, with LLM
+            benchmarks to pick the best models.
+          - Implemented a platform for non-technical staff to deploy AI-built
+            apps easily and securely.
+          - Developed sandboxed infrastructure for AI agents, with data access
+            via Model Context Protocol (MCP).
+          - Added observability across all AI tools, tracking usage and spend,
+            and cut AI costs by 89%.
+          - Raised Gmail sender reputation from blocked to high despite low send
+            volume.
+      - role: Tech Lead, News & Fintech
+        start: '2019-11'
+        end: '2022-02'
+        summary: >-
+          Led the backend for Kazakhstan's largest news website (10M monthly
+          users) and a fintech product.
+        highlights:
+          - Launched new channels for news delivery.
+          - 'Incrementally overhauled a large PHP monolith into Node.js
+            services without pausing product delivery: faster development, one
+            stack for the whole team, and lower maintenance costs.'
+          - Optimized the backend to sustain high load without interruptions on
+            limited resources.
+          - Managed hiring, performance reviews, promotions, and terminations;
+            grew several engineers to the next level.
+      - role: Software Engineer → Tech Lead, Football App
+        start: '2019-01'
+        end: '2019-11'
+        summary:
+          Managed the entire tech team of 6 for a football mobile app, from
+          backend to mobile.
+        highlights:
+          - Delivered a scalable microservices backend in just 3 months, with
+            independent deployment and horizontal scaling of critical services.
+          - Launched revenue and LTV analytics in Tableau, combining payment
+            data with AppsFlyer insights for clear visibility into monetization
+            and user value.
 
   - company: S2B Group
-    role: Software Engineer
+    role: Lead Software Engineer
     start: '2017-08'
     end: '2018-09'
     summary:
       - >-
-        I led the development of a modular platform for building specialized
+        Headed engineering and architected a modular platform for specialized
         logistics services, including a high-performance vehicle asset tracking
-        system. I designed and implemented a microservices-based Node.js
-        backend, set up production-ready CI/CD pipelines, and established an
-        infrastructure-as-code (IaC) platform. I also configured database
-        replication and backup mechanisms to ensure data integrity and system
-        resilience.
+        system. Designed and implemented a microservices-based Node.js backend,
+        set up production-ready CI/CD pipelines, and established an
+        infrastructure-as-code (IaC) platform. Configured database replication
+        and backups to ensure data integrity and system resilience.
       - >-
-        My most significant achievement was building a highly motivated,
-        goal-oriented engineering team from scratch. Despite limited resources,
-        we successfully delivered an MVP and continuously improved it through
-        rapid, iterative development in response to changing stakeholder
-        requirements.
+        Built a motivated, goal-oriented team of 7 engineers from scratch,
+        managing hiring and terminations. Despite limited resources, the team
+        delivered an MVP and kept improving it through rapid iterations as
+        stakeholder requirements changed.
 
-  - company: Self-Employed
-    role: Software Engineer
+  - company: Own Startup
+    role: Founder & Lead Engineer
     start: '2015-09'
     end: '2017-08'
     summary: >-
-      Researched, designed, and implemented scalable JavaScript-based
-      applications with a strong focus on performance and maintainability.
-      Adopted and iterated on microservices architecture to support evolving
-      product requirements and enable modular development. Worked closely with
-      customers to troubleshoot and resolve issues efficiently, ensuring high
-      service availability and satisfaction.
+      Founded and built an online gaming platform for Counter-Strike players:
+      real-time games, a skins marketplace, and services around them. Ran it
+      end to end with a small team, from product to infrastructure.
+    highlights:
+      - Engineered a high-load trading platform with real-time sync (10K
+        peak DAU).
+      - Designed a microservices architecture and evolved it as requirements
+        changed.
     technologies:
       - Docker Swarm
       - Koa
@@ -91,17 +130,28 @@ languages:
   - name: English
     note: B1
 
+# Rendered in rows of 3, in this order.
 skills:
-  - name: Problem Solving
-  - name: Systems Thinking
-  - name: System Design
-  - name: Node.js
-    details: TypeScript, JavaScript
-  - name: NestJS
-  - name: PostgreSQL
-  - name: DevOps
-    details: Docker, K8s, AWS, Terraform, Helm, Argo CD, CI/CD
-  - name: Observability
-    details: Monitoring, logs, tracing, debug
+  - name: Engineering Leadership
+    details: Hiring (50+ interviews, bar raiser), performance reviews, team
+      building, cross-functional teams, legacy modernization
+  - name: AI Engineering
+    details: LLM apps, AI agents, MCP, model evaluation, AI observability
+  - name: AI-Assisted Development
+    details: Claude Code, coding agents, agentic workflows
   - name: Software Architecture
     details: Monolith, microservices, monorepo
+  - name: Node.js
+    details: TypeScript, JavaScript, NestJS
+  - name: PostgreSQL
+  - name: DevOps
+    details: Docker, Kubernetes (K8s), AWS, Terraform, Helm, Argo CD, CI/CD
+  - name: Observability
+    details: Monitoring, logs, tracing, debug
+  - name: System Design
+  - name: Domains
+    details: Media, fintech, esports & gaming, sports, logistics,
+      cybersecurity, AgeTech
+  - name: Problem Solving
+  - name: Systems Thinking
+  - name: Critical Thinking

@@ -14,7 +14,8 @@
     "cv:watch": "node --watch-path=cv cv/build.mjs"
   },
   "dependencies": {
-    "astro": "6.4.4"
+    "astro": "6.4.4",
+    "yaml": "2.9.1"
   },
   "devDependencies": {
     "@myriaddreamin/typst-ts-node-compiler": "0.7.0",

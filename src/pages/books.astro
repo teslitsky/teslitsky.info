@@ -1,0 +1,221 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { getImage } from 'astro:assets';
+
+// Covers are downloaded and resized at build time (see astro.config.mjs).
+const books = await Promise.all(
+  (await getCollection('books'))
+    .map(({ data }) => data)
+    .sort((a, b) => a.index - b.index)
+    .map(async (book) => ({
+      ...book,
+      image: book.cover
+        ? await getImage({
+            src: book.cover,
+            width: 48,
+            height: 72,
+            densities: [1, 2],
+            fit: 'cover',
+          })
+        : undefined,
+    })),
+);
+
+// Fail the build on a book linking to a missing or draft post.
+const postIds = new Set(
+  (await getCollection('blog', ({ data }) => !data.draft)).map(({ id }) => id),
+);
+for (const { title, post } of books) {
+  if (post && !postIds.has(post)) {
+    throw new Error(`Book "${title}" links to unknown blog post "${post}"`);
+  }
+}
+
+const sections = [
+  { status: 'reading', heading: 'Reading now', rated: false },
+  { status: 'read', heading: 'Read', rated: true },
+  { status: 'next', heading: 'Next up', rated: false },
+] as const;
+---
+
+<Base
+  title="Books · Dmytro Teslitsky"
+  description="Books Dmytro Teslitsky is reading, plans to read and recommends"
+>
+  <p><a href="/">← Home</a></p>
+  <h1>Books</h1>
+  {
+    sections.map(({ status, heading, rated }) => {
+      const list = books.filter((book) => book.status === status);
+      if (list.length === 0) return null;
+      return (
+        <section>
+          <h2>{heading}</h2>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">
+                  <span class="sr-only">Book</span>
+                </th>
+                {rated && (
+                  <th scope="col">
+                    <span class="sr-only">Rating</span>
+                  </th>
+                )}
+              </tr>
+            </thead>
+            <tbody>
+              {list.map(({ title, author, year, rating, post, image }) => (
+                <tr>
+                  <td class="book">
+                    <div class="book-row">
+                      {image ? (
+                        <img
+                          class="cover"
+                          src={image.src}
+                          srcset={image.srcSet.attribute}
+                          {...image.attributes}
+                          alt=""
+                        />
+                      ) : (
+                        <span class="cover" />
+                      )}
+                      <div>
+                        <span class="title">
+                          {post ? <a href={`/blog/${post}`}>{title}</a> : title}
+                        </span>
+                        <span class="author">
+                          {author} · {year}
+                        </span>
+                      </div>
+                    </div>
+                  </td>
+                  {rated && (
+                    <td class="rating">
+                      {typeof rating === 'number' ? (
+                        <span
+                          class={`stars s${rating}`}
+                          role="img"
+                          aria-label={`${rating} out of 5`}
+                        >
+                          {'★'.repeat(rating)}
+                        </span>
+                      ) : (
+                        rating && <span class="label">{rating}</span>
+                      )}
+                    </td>
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      );
+    })
+  }
+
+  <style>
+    section {
+      --line: color-mix(in srgb, currentColor 15%, transparent);
+      --border: color-mix(in srgb, currentColor 11%, transparent);
+      margin-top: 2.5rem;
+    }
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th {
+      padding: 0;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    td {
+      padding: 0.75rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+    tbody tr:first-child td {
+      border-top: 0.5px solid var(--border);
+    }
+    .book {
+      padding-right: 1rem;
+    }
+    .book-row {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+    .cover {
+      flex: none;
+      width: 48px;
+      height: 72px;
+      object-fit: cover;
+      border-radius: 2px;
+      background: var(--line);
+    }
+    .title,
+    .author {
+      display: block;
+      font-family: Georgia, 'Times New Roman', serif;
+    }
+    .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .title a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      text-decoration-color: var(--line);
+    }
+    .title a:hover {
+      text-decoration-color: currentColor;
+    }
+    .author {
+      font-style: italic;
+      opacity: 0.75;
+    }
+    .rating {
+      width: 6.5em;
+      border-left: 0.5px solid var(--border);
+      text-align: center;
+      white-space: nowrap;
+    }
+    .stars {
+      letter-spacing: 0.1em;
+    }
+    .s5 {
+      color: #d6342c;
+    }
+    .s4 {
+      color: #e3820c;
+    }
+    .s3 {
+      color: #c49a12;
+    }
+    .s2,
+    .s1 {
+      color: #9c6233;
+    }
+    .label {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 700;
+      color: #d6342c;
+    }
+  </style>
+</Base>

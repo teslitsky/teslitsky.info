@@ -1,0 +1,147 @@
+# Books shown on /books. Each key is a unique slug.
+# Each section lists its books in the order written here.
+#
+# title, author: as printed on the book. year: publication year.
+# status: reading | read | next
+# rating (optional): 1–5 shows as stars; any text (e.g. GOAT) shows as is.
+# post (optional): blog post id (file name without .md); the title links to it.
+# cover (optional): cover image URL, e.g. https://covers.openlibrary.org/b/id/<id>-M.jpg.
+#   Downloaded and resized at build time, so it ships with the site, not the repo.
+
+the-fifth-discipline:
+  title: The Fifth Discipline
+  author: Peter M. Senge
+  year: 1990
+  status: reading
+  cover: https://covers.openlibrary.org/b/id/5306808-M.jpg
+
+soft-skills-buty-soboyu:
+  title: 'Soft skills: Бути собою'
+  author: Олена Жильцова, Володимир Станчишин
+  year: 2025
+  status: read
+  rating: 5
+  post: soft-skills-buty-soboyu
+  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1743409409i/230780675.jpg
+
+critical-thinking:
+  title: Critical Thinking
+  author: Tom Chatfield
+  year: 2017
+  status: read
+  rating: 4
+  cover: https://covers.openlibrary.org/b/id/14063829-M.jpg
+
+code-complete:
+  title: Code Complete
+  author: Steve McConnell
+  year: 2004
+  status: read
+  rating: 3
+  post: code-complete
+  cover: https://covers.openlibrary.org/b/id/461500-M.jpg
+
+who-a-method-for-hiring:
+  title: 'Who: The A Method for Hiring'
+  author: Geoff Smart, Randy Street
+  year: 2008
+  status: read
+  rating: 4
+  post: who-a-method-for-hiring
+  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1442968896i/4989687.jpg
+
+the-mythical-man-month:
+  title: The Mythical Man-Month
+  author: Frederick P. Brooks Jr.
+  year: 1995
+  status: read
+  rating: 5
+  cover: https://covers.openlibrary.org/b/id/6915361-M.jpg
+
+clean-code:
+  title: Clean Code
+  author: Robert C. Martin
+  year: 2008
+  status: read
+  rating: 3
+  cover: https://covers.openlibrary.org/b/id/8065615-M.jpg
+
+extreme-programming-explained:
+  title: Extreme Programming Explained
+  author: Kent Beck, Cynthia Andres
+  year: 2004
+  status: read
+  rating: 4
+  cover: https://covers.openlibrary.org/b/id/5394766-M.jpg
+
+designing-data-intensive-applications:
+  title: Designing Data-Intensive Applications
+  author: Martin Kleppmann
+  year: 2017
+  status: read
+  rating: 4
+  cover: https://covers.openlibrary.org/b/id/8434671-M.jpg
+
+herding-cats:
+  title: Herding Cats
+  author: J. Hank Rainwater
+  year: 2002
+  status: read
+  rating: 2
+  cover: https://covers.openlibrary.org/b/id/861134-M.jpg
+
+the-diary-of-a-ceo:
+  title: The Diary of a CEO
+  author: Steven Bartlett
+  year: 2023
+  status: next
+  cover: https://covers.openlibrary.org/b/id/15208285-M.jpg
+
+the-hard-thing-about-hard-things:
+  title: The Hard Thing About Hard Things
+  author: Ben Horowitz
+  year: 2014
+  status: next
+  cover: https://covers.openlibrary.org/b/id/7279515-M.jpg
+
+the-lean-product-playbook:
+  title: The Lean Product Playbook
+  author: Dan Olsen
+  year: 2015
+  status: next
+  cover: https://covers.openlibrary.org/b/id/14816612-M.jpg
+
+objectives-and-key-results:
+  title: Objectives and Key Results
+  author: Paul R. Niven, Ben Lamorte
+  year: 2016
+  status: next
+  cover: https://covers.openlibrary.org/b/id/9712839-M.jpg
+
+disrupted:
+  title: 'Disrupted: My Misadventure in the Start-Up Bubble'
+  author: Dan Lyons
+  year: 2016
+  status: next
+  cover: https://covers.openlibrary.org/b/id/7897884-M.jpg
+
+innovation-in-isolation:
+  title: Innovation in Isolation
+  author: Volodymyr Nevzorov, Victoria Ugryumova
+  year: 2024
+  status: next
+  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1727708059i/218712164.jpg
+
+principles:
+  title: 'Principles: Life and Work'
+  author: Ray Dalio
+  year: 2017
+  status: next
+  cover: https://covers.openlibrary.org/b/id/8315355-M.jpg
+
+yak-ne-profakapyty-proyekt:
+  title: Як не профакапити проєкт
+  author: Олексій Просніцький
+  year: 2024
+  status: next
+  cover: https://m.media-amazon.com/images/S/compressed.photo.goodreads.com/books/1730824560i/221236617.jpg

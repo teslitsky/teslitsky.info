@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+
+// Lucide icons (ISC), inner SVG markup.
+const icons = {
+  linkedin:
+    '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
+  blog: '<path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/>',
+};
 ---
 
 <Base title="Dmytro Teslitsky" type="profile">
   <h1>Dmytro Teslitsky</h1>
   <p>
-    I’m an Engineering Lead with 15+ years in software development. I build
-    teams and products, from a fast MVP to platforms with 10M monthly users.
+    I’m a hands-on engineering leader with 15+ years in software development. I
+    build teams and products, from a fast MVP to mature platforms.
   </p>
   <p>
     Now <b>OPEN</b> to Tech Lead / Head of Engineering roles and consulting.
@@ -19,12 +26,28 @@ import Base from '../layouts/Base.astro';
 
   <h3>Links</h3>
   <ul class="social">
-    <li><a href="https://github.com/teslitsky">GitHub</a></li>
-    <li><a href="https://www.linkedin.com/in/teslitsky/">LinkedIn</a></li>
+    <li class="cv"><a href="https://teslitsky.info/cv.pdf">Download CV</a></li>
+    <li>
+      <svg
+        class="icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        set:html={icons.linkedin}
+      />
+      <a href="https://www.linkedin.com/in/teslitsky/">LinkedIn</a>
+    </li>
+    <li>
+      <svg
+        class="icon"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        set:html={icons.blog}
+      />
+      <a href="/blog">Blog (🇺🇦)</a>
+    </li>
     <li>
       <a href="https://t.me/techleadsky">My tech blog in Telegram (🇺🇦)</a>
     </li>
-    <li><a href="/blog">Blog</a></li>
     <li>
       <span id="contact-email" data-u="ZG15dHJv" data-d="dGVzbGl0c2t5LmluZm8=">
         <span aria-hidden="true">Loading...</span>
@@ -33,7 +56,6 @@ import Base from '../layouts/Base.astro';
     </li>
   </ul>
 
-  <p><a href="https://teslitsky.info/cv.pdf">Download CV</a></p>
   <p>
     Soft skills: Problem Solving, Systems Thinking, Critical Thinking, Teamwork,
     Communication, Patience, Empathy.
@@ -59,4 +81,25 @@ import Base from '../layouts/Base.astro';
       } catch {}
     })();
   </script>
+
+  <style>
+    .social li {
+      display: flex;
+      align-items: center;
+      gap: 0.5em;
+    }
+    .social .cv {
+      margin-bottom: 1em;
+    }
+    .icon {
+      flex: none;
+      width: 1.1em;
+      height: 1.1em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
 </Base>

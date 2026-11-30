@@ -1,7 +1,8 @@
 # Books shown on /books. Each key is a unique slug.
 # Each section lists its books in the order written here.
 #
-# title, author: as printed on the book. year: publication year.
+# title, author: from the original edition, never a translation.
+# year: when that edition first came out (e.g. 2004 for Code Complete, 2nd ed.).
 # status: reading | read | next
 # rating (optional): 1–5 shows as stars; any text (e.g. GOAT) shows as is.
 # post (optional): blog post id (file name without .md); the title links to it.
@@ -14,6 +15,30 @@ the-fifth-discipline:
   year: 1990
   status: reading
   cover: https://covers.openlibrary.org/b/id/5306808-M.jpg
+
+user-story-mapping:
+  title: User Story Mapping
+  author: Jeff Patton, Peter Economy
+  year: 2014
+  status: read
+  rating: 5
+  cover: https://covers.openlibrary.org/b/id/8206841-M.jpg
+
+designing-interfaces:
+  title: Designing Interfaces
+  author: Jenifer Tidwell
+  year: 2011
+  status: read
+  rating: 2
+  cover: https://covers.openlibrary.org/b/id/14572297-M.jpg
+
+design-patterns:
+  title: Design Patterns
+  author: Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides
+  year: 1994
+  status: read
+  rating: 3
+  cover: https://covers.openlibrary.org/b/id/10827044-M.jpg
 
 soft-skills-buty-soboyu:
   title: 'Soft skills: Бути собою'
@@ -82,6 +107,14 @@ designing-data-intensive-applications:
   rating: 4
   cover: https://covers.openlibrary.org/b/id/8434671-M.jpg
 
+the-passionate-programmer:
+  title: The Passionate Programmer
+  author: Chad Fowler
+  year: 2009
+  status: read
+  rating: 2
+  cover: https://covers.openlibrary.org/b/id/8704579-M.jpg
+
 herding-cats:
   title: Herding Cats
   author: J. Hank Rainwater
@@ -89,6 +122,14 @@ herding-cats:
   status: read
   rating: 2
   cover: https://covers.openlibrary.org/b/id/861134-M.jpg
+
+more-joel-on-software:
+  title: More Joel on Software
+  author: Joel Spolsky
+  year: 2008
+  status: read
+  rating: 2
+  cover: https://covers.openlibrary.org/b/id/8993956-M.jpg
 
 the-diary-of-a-ceo:
   title: The Diary of a CEO

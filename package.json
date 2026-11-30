@@ -14,6 +14,7 @@
     "cv:watch": "node --watch-path=cv cv/build.mjs"
   },
   "dependencies": {
+    "@astrojs/sitemap": "3.7.6",
     "astro": "6.4.4",
     "yaml": "2.9.1"
   },
